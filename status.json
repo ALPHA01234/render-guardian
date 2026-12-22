@@ -1,36 +1,36 @@
 {
-  "checked_at": "2026-12-21T22:12:33.661265+00:00",
+  "checked_at": "2026-12-22T03:21:32.393641+00:00",
   "sites": [
     {
       "url": "https://black-panda.onrender.com/",
       "name": "black-panda.onrender.com",
       "ok": false,
       "reachable": true,
-      "ms": 182,
-      "message": "HTTP 429 \u2014 server reachable, but returned an error"
+      "ms": 158,
+      "message": "HTTP 503 \u2014 server reachable, but returned an error"
     },
     {
       "url": "https://nexuschat-9vu9.onrender.com/",
       "name": "nexuschat-9vu9.onrender.com",
       "ok": false,
       "reachable": true,
-      "ms": 191,
-      "message": "HTTP 429 \u2014 server reachable, but returned an error"
+      "ms": 151,
+      "message": "HTTP 503 \u2014 server reachable, but returned an error"
     },
     {
       "url": "https://abhi-nahi-socha.onrender.com/",
       "name": "abhi-nahi-socha.onrender.com",
       "ok": false,
       "reachable": true,
-      "ms": 162,
-      "message": "HTTP 429 \u2014 server reachable, but returned an error"
+      "ms": 150,
+      "message": "HTTP 503 \u2014 server reachable, but returned an error"
     },
     {
       "url": "https://stark-ai-assistant.onrender.com/",
       "name": "stark-ai-assistant.onrender.com",
       "ok": true,
       "reachable": true,
-      "ms": 259,
+      "ms": 130,
       "message": "HTTP 200"
     },
     {
@@ -38,7 +38,7 @@
       "name": "stark-ai-brain.onrender.com",
       "ok": false,
       "reachable": true,
-      "ms": 305,
+      "ms": 89,
       "message": "HTTP 404 \u2014 server reachable, but returned an error"
     }
   ]
