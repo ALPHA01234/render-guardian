@@ -15,7 +15,7 @@ The dashboard reads `status.json`, which the workflow updates after each run. It
 
 ## How the keep-alive check works
 
-- GitHub Actions is scheduled with a five-minute cron interval.
+- GitHub Actions is scheduled every five minutes, offset by two minutes past the hour to avoid the busiest top-of-hour scheduling window.
 - Each URL is requested with a short timeout and a no-cache header.
 - Temporary connection errors and HTTP 5xx responses are retried up to three times, with an eight-second pause.
 - BUBBLY is monitored through its `/health` endpoint.
