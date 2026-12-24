@@ -1,5 +1,7 @@
-# Add one deployed website URL per line. Keep each URL on its own line.
-# Remove any URL you no longer want monitored.
+# Add one deployed Render URL per line. Keep each URL on its own line.
+# BUBBLY uses its lightweight health endpoint so the bot service receives a real request.
+# Remove any URL you no longer own or want monitored.
+https://bubbly-h4l1.onrender.com/health
 https://black-panda.onrender.com/
 https://nexuschat-9vu9.onrender.com/
 https://abhi-nahi-socha.onrender.com/
