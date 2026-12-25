@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T22:04:54.069283+00:00",
+  "checked_at": "2026-12-25T02:26:50.354693+00:00",
   "interval_minutes": 5,
   "sites": [
     {
@@ -7,7 +7,7 @@
       "name": "bubbly-h4l1.onrender.com",
       "ok": true,
       "reachable": true,
-      "ms": 16756,
+      "ms": 16643,
       "attempts": 3,
       "message": "HTTP 200"
     },
@@ -16,7 +16,7 @@
       "name": "bubbly-h4l1.onrender.com",
       "ok": true,
       "reachable": true,
-      "ms": 16972,
+      "ms": 16497,
       "attempts": 3,
       "message": "HTTP 200"
     },
@@ -25,7 +25,7 @@
       "name": "black-panda.onrender.com",
       "ok": false,
       "reachable": true,
-      "ms": 16967,
+      "ms": 16495,
       "attempts": 3,
       "message": "HTTP 503"
     },
@@ -34,7 +34,7 @@
       "name": "nexuschat-9vu9.onrender.com",
       "ok": true,
       "reachable": true,
-      "ms": 16571,
+      "ms": 16515,
       "attempts": 3,
       "message": "HTTP 200"
     },
@@ -43,7 +43,7 @@
       "name": "abhi-nahi-socha.onrender.com",
       "ok": true,
       "reachable": true,
-      "ms": 18616,
+      "ms": 18278,
       "attempts": 3,
       "message": "HTTP 200"
     },
@@ -52,7 +52,7 @@
       "name": "stark-ai-assistant.onrender.com",
       "ok": true,
       "reachable": true,
-      "ms": 261,
+      "ms": 240,
       "attempts": 1,
       "message": "HTTP 200"
     },
@@ -61,7 +61,7 @@
       "name": "stark-ai-brain.onrender.com",
       "ok": false,
       "reachable": true,
-      "ms": 141,
+      "ms": 169,
       "attempts": 1,
       "message": "HTTP 404"
     }
