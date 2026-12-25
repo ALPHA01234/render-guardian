@@ -1,35 +1,41 @@
 # Render Guardian
 
-A lightweight GitHub Pages dashboard and scheduled HTTP checker for your deployed Render projects.
+A small Node.js web service and live dashboard that keeps your Render services active with staggered HTTP health checks.
 
-## Setup
+## Deploy on Render
 
-1. Open [sites.txt](./sites.txt).
-2. Add one full deployed URL per line, for example `https://your-project.onrender.com`.
-3. Commit the changes.
-4. Open the **Actions** tab and select **Keep Render services awake**.
-5. Choose **Run workflow** once to test immediately. Scheduled checks then request each service every 5 minutes.
-6. Enable GitHub Pages in **Settings → Pages**, selecting **Deploy from a branch**, branch `main`, folder `/ (root)`. Your dashboard will be published at `https://alpha01234.github.io/render-guardian/`.
+1. Open Render and choose **New → Web Service**.
+2. Connect the GitHub repository `ALPHA01234/render-guardian`.
+3. Select the `main` branch.
+4. Render can read the included `render.yaml`; alternatively use:
+   - Runtime: **Node**
+   - Build command: `npm install`
+   - Start command: `npm start`
+   - Health check path: `/health`
+   - Plan: **Free**
+5. Create the service. The dashboard is served at the new Render service URL.
 
-The dashboard reads `status.json`, which the workflow updates after each run. It refreshes the display every minute.
+The service uses Render's `RENDER_EXTERNAL_URL` automatically to include its own `/health` endpoint in the monitoring rotation.
 
-## How the keep-alive check works
+## Ping schedule
 
-- GitHub Actions is scheduled every five minutes, offset by two minutes past the hour to avoid the busiest top-of-hour scheduling window.
-- Each URL is requested with a short timeout and a no-cache header.
-- Temporary connection errors and HTTP 5xx responses are retried up to three times, with an eight-second pause.
-- BUBBLY is monitored through its `/health` endpoint.
-- The workflow prints the result, response time, and attempt count for each service.
+- Ping one configured service immediately.
+- Wait 1 minute, then ping the next service.
+- Continue through every configured URL, one at a time.
+- After the last service, pause 5 seconds and then 4 minutes.
+- Repeat continuously.
+
+The current list contains six configured services plus Guardian itself (seven targets). With seven targets, each full cycle is approximately 10 minutes and 5 seconds, plus network response time. Requests have a 20-second timeout and are not allowed to block the schedule indefinitely.
+
+## Configure monitored services
+
+Edit [sites.txt](./sites.txt), adding one full HTTP or HTTPS URL per line. Use a lightweight health endpoint where available. Guardian automatically adds itself, so do not add its URL manually.
+
+The live dashboard reads `/api/status` and refreshes every minute. `/health` is the Render health-check endpoint.
 
 ## Important limitations
 
-- GitHub Pages is static hosting and does not sleep like a free Render web service.
-- GitHub Actions scheduled workflows are best-effort: GitHub may delay or drop scheduled runs during periods of high load. A five-minute cron does not guarantee a request exactly every five minutes.
-- This can reduce cold starts, but it cannot guarantee that a Render Free service stays awake 24/7 or override Render's free-plan limits, restarts, or suspension.
-- A successful health response confirms the endpoint answered; it does not guarantee every feature of the app is working.
-- For guaranteed always-on availability, use a hosting plan or provider that offers an always-on service.
-- Only add websites you own or are authorized to monitor. Avoid more frequent checks than necessary.
-
-## Configuration
-
-Edit `sites.txt` to add or remove URLs. One URL per line; lines beginning with `#` are comments. The workflow also has a manual trigger for immediate checks.
+- This is a best-effort keep-awake monitor, not a guarantee of uninterrupted uptime.
+- Render can restart services, suspend them for account or platform reasons, or enforce plan limits.
+- The Free plan's included instance hours are shared across the workspace. Keeping multiple services active can exceed the monthly allowance.
+- A successful HTTP response only confirms that the endpoint answered; it does not prove every feature is working.
