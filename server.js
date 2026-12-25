@@ -128,7 +128,9 @@ const server = http.createServer((req, res) => {
 
   if (pathname === "/api/status") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" });
-    res.end(JSON.stringify({ ...status, sites: status.sites, targets: readTargets() }));
+    const targets = readTargets();
+    const sites = targets.map(url => status.sites.find(item => item.url === url) || ({ url, name: new URL(url).host, ok: false, reachable: false, pending: true, ms: null, message: "Waiting for first ping" }));
+    res.end(JSON.stringify({ ...status, sites, targets }));
     return;
   }
 
