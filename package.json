@@ -1,0 +1,13 @@
+{
+  "name": "render-guardian",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Staggered keep-alive monitor and status dashboard for Render services",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
